@@ -1705,9 +1705,11 @@ cptr do_cmd_class_power_aux_ubame(int num, bool only_info)
 		{
 			for (x = px - rad; x <= px + rad; x++)
 			{
+				//v2.1.7 チェック位置がまずかったので修正
+				if (!in_bounds(y, x)) continue;
+
 				c_ptr = &cave[y][x];
 				f_ptr = &f_info[c_ptr->feat];
-				if (!in_bounds(y, x)) continue;
 				if (distance(py, px, y, x) > rad) continue;
 
 				if (!have_flag(f_ptr->flags, FF_WALL)) continue;
@@ -9863,6 +9865,10 @@ class_power_type class_power_shion[] =
 	_("一時的に隠密能力を高める。レベル40以降は壁抜け能力も獲得する。",
     "Temporarily makes you more stealthy. At level 40 also grants ability to walk through walls.")},
 
+	{ 25,0,50,TRUE,FALSE,A_DEX,0,0,_("霊喰い", "Spirit Eater"),
+	_("隣接した低レベルな幽霊系モンスター一体を捕食してMPを回復する。",
+	"Consumes an adjacent low level ghost-type monster, recovering MP.") },
+
 	{ 33,0,0,FALSE,FALSE,A_CHR,0,0,_("最凶最悪の極貧不幸神", "Despicable and Disastrous God of Misery"),
 	_("凶悪なスーパー貧乏神に変化する。変身可能なターン数は蓄積した「不運パワー」により増え、4ターン以下では変身できない。あまりターン数が溜まりすぎると勝手に変身することがある。",
     "Transforms into a super poverty god. Transformation duration is affected by accumulated 'misfortune power', and you cannot transform for 4 turns or less. If you accumulate too much power, this ability will activate by itself.")},
@@ -10043,6 +10049,59 @@ cptr do_cmd_class_power_aux_shion(int num, bool only_info)
 
 	case 5:
 	{
+		int y, x;
+		monster_type* m_ptr;
+		monster_race* r_ptr;
+
+		if (only_info) return format("");
+
+		if (p_ptr->inside_arena)
+		{
+			msg_print(_("今その特技は使えない。", "You can't use this special ability right now."));
+			return NULL;
+		}
+
+		if (!get_rep_dir2(&dir)) return NULL;
+		if (dir == 5) return NULL;
+
+		y = py + ddy[dir];
+		x = px + ddx[dir];
+		m_ptr = &m_list[cave[y][x].m_idx];
+
+		if (cave[y][x].m_idx && (m_ptr->ml))
+		{
+			char m_name[80];
+			r_ptr = &r_info[m_ptr->r_idx];
+			monster_desc(m_name, m_ptr, 0);
+
+			if (r_ptr->d_char != 'G' && r_ptr->d_char != 'S' || !(r_ptr->flags2 & RF2_PASS_WALL))
+			{
+				msg_format(_("それは雑霊ではない。", "That's not a spirit."));
+				return NULL;
+			}
+			if (r_ptr->flags1 & (RF1_UNIQUE | RF1_QUESTOR) || r_ptr->level > p_ptr->lev / 2)
+			{
+				msg_format(_("それを飲み込むのは無理そうだ。", "You won't be able to swallow someone like this."));
+				return NULL;
+			}
+
+			msg_format(_("あなたは%sを引っ掴んで一呑みにした！", "You grab and swallow %s!"), m_name);
+			player_gain_mana(r_ptr->level * 10);
+			check_quest_completion(m_ptr);
+			delete_monster_idx(cave[y][x].m_idx);
+
+		}
+		else
+		{
+			msg_format(_("そこには何もいない。", "There's nobody here."));
+			return NULL;
+		}
+	}
+	break;
+
+
+	case 6:
+	{
 		int v = CALC_SUPER_SHION_TURNS;
 
 
@@ -10072,7 +10131,7 @@ cptr do_cmd_class_power_aux_shion(int num, bool only_info)
 
 		break;
 	}
-	case 6:
+	case 7:
 	{
 		int pows = p_ptr->magic_num1[1] / SHION_BINBOUDAMA;
 		int dam = 250 + plev * 5;
@@ -10096,7 +10155,7 @@ cptr do_cmd_class_power_aux_shion(int num, bool only_info)
 	}
 	break;
 
-	case 7:
+	case 8:
 	{
 		int power = p_ptr->lev * 10;
 		if (power < 300) power = 300;
@@ -20294,7 +20353,7 @@ cptr do_cmd_class_power_aux_alice(int num, bool only_info)
 				damage = r_ptr->hdice * r_ptr->hside;
 			else
 				damage = damroll(r_ptr->hdice,r_ptr->hside);
-			if(num == 4)
+			if(num == 6)
 			{
 				damage /= 2;
 				if(damage > 1600) damage = 1600;
@@ -26021,7 +26080,7 @@ cptr do_cmd_class_power_aux_byakuren(int num, bool only_info)
 			msg_print(_("あなたの周りに光線が渦を巻いた！", "Rays of light swirl around you!"));
 			for (i = 0; i < num; i++)
 			{
-				project(0, rad, py, px, base, GF_LITE, PROJECT_KILL, -1);
+				project(0, rad, py, px, base, GF_LITE, PROJECT_KILL|PROJECT_GRID, -1);
 				rad = MIN(7,rad+1);
 			}
 			break;
@@ -26346,7 +26405,7 @@ cptr do_cmd_class_power_aux_nitori(int skillnum, bool only_info)
 //v1.1.95 ↑使わなくなった
 class_power_type class_power_remy[] =
 {
-	{10,10,30,FALSE,TRUE,A_INT,0,6,_("スターオブダビデ", "Star of David"),
+	{10,10,30,FALSE,TRUE,A_INT,0,6,_("スターオブヴァニティーズ", "Star of Vanities"),
 		_("自分の周辺のランダムな場所に複数回の無属性攻撃を行う。",
         "Perform multiple non-elemental attacks at random positions in your vicinity.")},
 	{15,15,30,FALSE,FALSE,A_DEX,30,0,_("マイハートブレイク", "My Heartbreak"),
@@ -28570,6 +28629,11 @@ class_power_type class_power_murasa[] =
 	{20,20,55,FALSE,TRUE,A_WIS,0,0,_("ディープヴォーテックス", "Deep Vortex"),
 		_("自分の周辺に水属性攻撃を行い、さらに地形を水にする。すでに水地形上の場合威力が上がる。",
         "Hits everything around you with water and turns terrain into water. Power increases if you already are standing on water terrain.")},
+	//v2.1.7
+	{25,25,60,FALSE,TRUE,A_DEX,0,10,_("沈没船のアンカー", "Foundering Anchor"),
+	_("近くのモンスター一体に減速属性のダメージを与え、さらに短時間移動禁止状態にする。",
+	"Hits a nearby monster with a speed-reducing element, also preventing it from moving for a short while.") },
+
 	{32,30,65,FALSE,TRUE,A_DEX,0,0,_("シンカーゴースト", "Sinker Ghost"),
 		_("指定した水地形へテレポートする。通常の1/3の行動時間しか使わない。水地形にいないと使えない。",
         "Teleports to target body of water. Consumes only 1/3 energy compared to normal action. Requires standing on water terrain.")},
@@ -28640,6 +28704,28 @@ cptr do_cmd_class_power_aux_murasa(int num, bool only_info)
 			break;
 		}
 	case 3:
+	{
+		int dam = 40 + plev * 2 + chr_adj * 2;
+		int range = 2 + plev / 10;
+
+		if (only_info) return format(_str_eff_power, dam);
+
+		project_length = range;
+		if (!get_aim_dir(&dir)) return NULL;
+		if (dir != 5 || !target_okay() || !projectable(target_row, target_col, py, px))
+		{
+			msg_print(_("視界内のターゲットを明示的に指定しないといけない。", "You have to pick a target in sight."));
+			return NULL;
+		}
+		msg_print(_("鎖が敵を拘束した！", "Chains restrain your enemy!"));
+		fire_ball_hide(GF_NO_MOVE, dir, plev / 2, 0);
+		fire_ball_hide(GF_OLD_SLOW, dir, dam, 0);
+
+		break;
+
+	}
+
+	case 4:
 		{
 			if(only_info) return format("");
 
@@ -28648,7 +28734,7 @@ cptr do_cmd_class_power_aux_murasa(int num, bool only_info)
 			new_class_power_change_energy_need = 33;
 			break;
 		}
-	case 4:
+	case 5:
 		{
 			int damage = plev + chr_adj * 5;
 			if(damage < 80) damage = 80;
@@ -28662,7 +28748,7 @@ cptr do_cmd_class_power_aux_murasa(int num, bool only_info)
 
 			break;
 		}
-	case 5:
+	case 6:
 		{
 			int y, x;
 			monster_type *m_ptr;
@@ -31942,7 +32028,10 @@ class_power_type class_power_flan[] =
 	{40,72,70,FALSE,TRUE,A_STR,0,0,_("レーヴァテイン", "Laevatein"),
 		_("自分の周囲を地獄の劫火属性で攻撃する。威力は武器攻撃力に依存する。",
         "Attacks area around you with hellfire. Power depends on attack power of your wielded weapon.")},
-	{45,99,75,FALSE,TRUE,A_CHR,0,0,_("495年の波紋", "Ripples of 495 Years"),
+	{43,77,60,TRUE,TRUE,A_STR,0,0,_("フラジャイルウィング", "Fragile Wing"),//v2.1.7
+		_("ターゲットに向けて破片属性のロケットを3～7回放つ。",
+		"Fires 3-7 shard rockets at the target.")},
+	{47,99,75,FALSE,TRUE,A_CHR,0,0,_("495年の波紋", "Ripples of 495 Years"),
 		_("自分の周辺のランダムな場所に強力な分解属性ボールを複数発生させる。体力が少ないほど威力が上がる。",
         "Generates multiple powerful disintegration balls at random positions in your vicinity. Power increases as you current HP gets lower.")},
 	{50,-100,95,FALSE,TRUE,A_WIS,0,0,_("スカーレットニヒリティ", "Scarlet Nihility"),
@@ -32153,7 +32242,36 @@ cptr do_cmd_class_power_aux_flan(int num, bool only_info)
 			break;
 		}
 		break;
-	case 10: //495年の波紋
+
+	case 10:
+	{
+		int tx, ty, i;
+		int shoot_num = 2 + randint1(5);
+		int dam = plev * 2 + chr_adj * 2;
+		if (only_info) return format(_("損傷:%d * 不定", "dam:%d*undef"), dam);
+
+		if (!get_aim_dir(&dir)) return NULL;
+		if ((dir == 5) && target_okay())
+		{
+			tx = target_col;
+			ty = target_row;
+		}
+		else
+		{
+			tx = px + 99 * ddx[dir];
+			ty = py + 99 * ddy[dir];
+		}
+
+		msg_print(_("羽の欠片をむしって投げた！", "You pluck off shards from your wings and throw them!"));
+		for (i = 0; i < shoot_num; i++)
+		{
+			project(0, 3, ty, tx, dam, GF_SHARDS, (PROJECT_STOP | PROJECT_GRID | PROJECT_ITEM | PROJECT_KILL), -1);
+		}
+
+		break;
+	}
+
+	case 11: //495年の波紋
 		{
 			int dam = plev * 3 + chr_adj * 5;
 			int rad = 2;
@@ -32168,7 +32286,7 @@ cptr do_cmd_class_power_aux_flan(int num, bool only_info)
 			break;
 		}
 
-	case 11: //スカーレットニヒリティ
+	case 12: //スカーレットニヒリティ
 		{
 			cptr q, s;
 			int item;
@@ -32914,8 +33032,8 @@ cptr do_cmd_class_power_aux_librarian(int num, bool only_info)
 class_power_type class_power_patchouli[] =
 {
 	{ 3,4,15,FALSE,TRUE,A_INT,0,2,_("ドヨースピア", "Doyou Spear"),
-		_("ターゲットに複数回の無属性攻撃をする。射程は短い。",
-        "Hits target with multiple non-elemental attacks. Short range.")},
+		_("ターゲットの位置に無属性の攻撃を発生させる。射程は短い。",
+        "Hits the target's position with a non-elemental attack. Short range.")},
 	{ 15,10,30,FALSE,TRUE,A_INT,0,4,_("プリンセスウンディネ", "Princess Undine"),
 		_("水属性のボルトを連射する。",
         "Fires multiple bolts of water.")},
@@ -36038,6 +36156,10 @@ class_power_type class_power_archer[] =
 	{10,0,60,FALSE,FALSE,A_DEX,0,0,_("ボルト生成", "Create Bolts"),
 		_("クロスボウの矢を作る。近くに森林地形がないと作れない。",
         "Creates crossbow bolts. Requires being close to forest terrain.")},
+	//v2.1.7
+	{20,0,0,FALSE,FALSE,A_DEX,0,0,_("構える", "Take Aim"),
+		_("この行動のあとで射撃を行うと命中率が上昇する。またこの行動は通常の1/2の行動力しか消費しない。",
+		"Increases accuracy of shooting attack perform after this action. This action uses half as much energy as usual.")},
 
 	{99,0,0,FALSE,FALSE,0,0,0,"dummy",	""},
 };
@@ -36080,6 +36202,26 @@ cptr do_cmd_class_power_aux_archer(int num, bool only_info)
 
 			break;
 		}
+
+	case 2: //構える p_ptr->concent使用
+	{
+		if (only_info) return format("");
+
+		if (!object_is_shooting_weapon(&inventory[INVEN_RARM]) &&
+			!object_is_shooting_weapon(&inventory[INVEN_LARM]))
+		{
+			msg_print(_("射撃武器を装備していない。", "You don't have a ranged weapon equipped."));
+			return NULL;
+		}
+
+		do_cmd_concentrate(0);
+		new_class_power_change_energy_need = 50;
+
+
+		break;
+	}
+
+
 	default:
 		msg_format(_str_unimp_error,num);
 		return NULL;
@@ -36094,9 +36236,19 @@ class_power_type class_power_ranger[] =
 	{10,0,10,FALSE,FALSE,A_DEX,0,0,_("早持ち替え", "Quick Swap"),
 		_("通常の半分の行動力消費で装備変更を行う。ただし右手と左手の装備のみ。",
         "Changes equipment using twice as less energy compared to normal action. However, you can only swap items in your right or left hand.")},
+
+	{20,0,0,FALSE,FALSE,A_DEX,0,0,_("構える", "Take Aim"),
+		_("この行動のあとで射撃を行うと命中率が上昇する。またこの行動は通常の1/2の行動力しか消費しない。",
+		"Increases accuracy of shooting attack perform after this action. This action uses half as much energy as usual.")},
+
 	{25,16,50,FALSE,FALSE,A_INT,0,0,_("調査", "Probing"),
 		_("視界内の敵の能力について詳細な情報を得る。",
         "Learns detailed information about all enemies in sight.")},
+
+	{30,20,60,FALSE,TRUE,A_DEX,0,0,_("罠設置", "Set Trap"),
+		_("自分のいるグリッドに罠を仕掛ける。仕掛けられるトラップの種類はトラバサミ・落とし穴・ダーツからランダムに選ばれる。",
+		"Sets up a trap at your position - chosen randomly from beartrap, trap hole, or a dart trap.")},
+
 
 	{99,0,0,FALSE,FALSE,0,0,0,"dummy",	""},
 };
@@ -36113,13 +36265,44 @@ cptr do_cmd_class_power_aux_ranger(int num, bool only_info)
 			new_class_power_change_energy_need = 50;
 			break;
 		}
-	case 1:
+
+	case 1: //構える p_ptr->concent使用
+	{
+		if (only_info) return format("");
+
+		if (!object_is_shooting_weapon(&inventory[INVEN_RARM]) &&
+			!object_is_shooting_weapon(&inventory[INVEN_LARM]))
+		{
+			msg_print(_("射撃武器を装備していない。", "You don't have a ranged weapon equipped."));
+			return NULL;
+		}
+
+		do_cmd_concentrate(0);
+		new_class_power_change_energy_need = 50;
+
+
+		break;
+	}
+
+	case 2:
 		{
 			if(only_info) return format("");
 			msg_format(_("周囲の敵を調査した・・", "You analyze nearby enemies..."));
 			probing();
 			break;
 		}
+
+	case 3: //罠設置
+	{
+		if (only_info) return format("");
+
+		//罠は0(トラバサミ)～4(耐久低下ダーツ)のどれかがランダムに選ばれる
+		if (!place_chosen_trap(50, randint0(5))) return NULL;
+
+	}
+	break;
+
+
 	default:
 		msg_format(_str_unimp_error,num);
 		return NULL;
@@ -36421,6 +36604,10 @@ class_power_type class_power_marisa[] =
 		_("魔力属性のロケットを放つ。",
         "Fires a rocket of mana.")},
 
+	//v2.1.7
+	{35,30,65,FALSE,TRUE,A_DEX,0,0,_("捕獲用魔法陣","Capturing Magical Circle"),
+		_("隣接した敵全てを短時間移動禁止状態にする。",
+		"Prevents all adjacent enemies from moving for a short while.")},
 	{40,50,80,FALSE,TRUE,A_CHR,0,14,_("マスタースパーク", "Master Spark"),
 		_("核熱属性の強力なビームを放つ。",
         "Fires a powerful beam of nuclear heat.")},
@@ -36458,7 +36645,10 @@ cptr do_cmd_class_power_aux_marisa(int num, bool only_info)
 
 
 			if(!use_marisa_magic(spell_num,FALSE)) return NULL;
-			p_ptr->magic_num1[spell_num + MARISA_HOME_CARRY_SHIFT] -= 1;
+
+			//v2.1.7 ウィザードモードのとき保有数を無視して使える
+			if(!p_ptr->wizard)
+				p_ptr->magic_num1[spell_num + MARISA_HOME_CARRY_SHIFT] -= 1;
 
 			break;
 		}
@@ -36532,7 +36722,21 @@ cptr do_cmd_class_power_aux_marisa(int num, bool only_info)
 			break;
 		}
 
-	case 9: //マスパ400-800
+	case 9: //v2.1.7 捕獲用魔法陣
+		{
+			int power = plev;
+
+			if (only_info) return format(_str_eff_power, power/2);
+
+			msg_format(_("魔法陣を描きながら駆け回った！", "You run around drawing a magical circle!"));
+
+			project(0, 1, py, px, power, GF_NO_MOVE, (PROJECT_JUMP | PROJECT_KILL), -1);
+
+
+		}
+		break;
+
+	case 10: //マスパ400-800
 		{
 			int dice = 15 + p_ptr->lev / 2;
 			int sides = 20 + chr_adj / 2;
@@ -36544,7 +36748,7 @@ cptr do_cmd_class_power_aux_marisa(int num, bool only_info)
 
 			break;
 		}
-	case 10: //着せ替え魔法
+	case 11: //着せ替え魔法
 		{
 			if(only_info) return format("");
 
@@ -39530,7 +39734,7 @@ bool check_class_skill_usable(char *errmsg,int skillnum, class_power_type *class
 	}
 	else if(p_ptr->pclass == CLASS_MURASA)
 	{
-		if(skillnum == 3 && !cave_have_flag_bold((py), (px), FF_WATER))
+		if(skillnum == 4 && !cave_have_flag_bold((py), (px), FF_WATER))
 		{
 #ifdef JP
 				my_strcpy(errmsg, "その技は水の中でないと使えない。", 150);
@@ -39539,7 +39743,7 @@ bool check_class_skill_usable(char *errmsg,int skillnum, class_power_type *class
 #endif
 				return FALSE;
 		}
-		if(skillnum == 5 && (!cave_have_flag_bold((py), (px), FF_WATER) || !cave_have_flag_bold((py), (px), FF_DEEP)))
+		if(skillnum == 6 && (!cave_have_flag_bold((py), (px), FF_WATER) || !cave_have_flag_bold((py), (px), FF_DEEP)))
 		{
 #ifdef JP
 				my_strcpy(errmsg, "その技は深い水の中でないと使えない。", 150);
@@ -40126,7 +40330,7 @@ bool check_class_skill_usable(char *errmsg,int skillnum, class_power_type *class
             my_strcpy(errmsg, "You cannot use this ability right now.", 150);
 #endif
 		}
-		else if (SUPER_SHION && (skillnum == 5))
+		else if (SUPER_SHION && (skillnum == 6))
 		{
 #ifdef JP
 			my_strcpy(errmsg, "すでに変身している。", 150);
@@ -40136,7 +40340,7 @@ bool check_class_skill_usable(char *errmsg,int skillnum, class_power_type *class
 			return FALSE;
 
 		}
-		else if ((skillnum == 6) && p_ptr->magic_num1[1] < SHION_BINBOUDAMA)
+		else if ((skillnum == 7) && p_ptr->magic_num1[1] < SHION_BINBOUDAMA)
 		{
 #ifdef JP
 			my_strcpy(errmsg, "十分な不幸パワーが溜まっていない。", 150);
@@ -40146,10 +40350,7 @@ bool check_class_skill_usable(char *errmsg,int skillnum, class_power_type *class
 			return FALSE;
 
 		}
-
-
-
-		else if (!SUPER_SHION && (skillnum == 7))
+		else if (!SUPER_SHION && (skillnum == 8))
 		{
 #ifdef JP
 			my_strcpy(errmsg, "今はその特技を使えない。", 150);
@@ -41755,8 +41956,14 @@ void do_cmd_new_class_power(bool only_browse)
 		if (!(*class_power_aux)(num, FALSE))
 		{
 			hack_flag_darkness_power = FALSE;
+
+			//project_lengthによる射程制限があった場合リセットしておく
+			project_length = 0;
+
 			return;
 		}
+		//project_lengthによる射程制限があった場合リセットしておく
+		project_length = 0;
 		hack_flag_darkness_power = FALSE;
 
 #ifdef NEW_PLAYER_LOG
@@ -41808,7 +42015,6 @@ void do_cmd_new_class_power(bool only_browse)
 		if (p_ptr->pclass == CLASS_MARTIAL_ARTIST) p_ptr->update |= PU_BONUS;
 
 	}
-
 
 	/* Redraw mana */
 	p_ptr->redraw |= (PR_MANA | PR_HP);
@@ -41978,7 +42184,7 @@ const support_item_type support_item_list[] =
 	_("それは魔力属性のロケットを放つ。",
     "Fires a mana rocket.")},
 	//マスパ
-	{35, 50, 110,3,8,	MON_MARISA,class_power_marisa,do_cmd_class_power_aux_marisa,9,
+	{35, 50, 110,3,8,	MON_MARISA,class_power_marisa,do_cmd_class_power_aux_marisa,10,
 	_("八卦炉", "Hakkero"),
 	_("それは強力な核熱属性のビームを放つ。",
     "Fires a powerful beam of nuclear heat.")},
@@ -41988,7 +42194,7 @@ const support_item_type support_item_list[] =
 	_("それは極めて強力な分解属性のビームを放つ。",
     "Fires an extremely powerful disintegration beam.")},
 	//idx30 着せ替え魔法
-	{75, 25, 128,1,40,	MON_MARISA,class_power_marisa,do_cmd_class_power_aux_marisa,10,
+	{75, 25, 128,1,40,	MON_MARISA,class_power_marisa,do_cmd_class_power_aux_marisa,11,
 	_("魔法の小瓶", "Magic Vial"),
 	_("それを使うとその場で探索拠点にアクセスし、アイテム入れ替えや装備の変更ができる。一度でも拠点から出たら終了するので注意。",
     "Lets you access your exploration base on the spot, allowing you to swap items/equipment. Warning: Effect ends once you leave the exploration base.")},
@@ -42376,7 +42582,7 @@ const support_item_type support_item_list[] =
 	_("それは周辺に水属性攻撃を行い、さらに地形を水にする。水地形上で使うと威力が上がる。",
     "Hits nearby area around yourself with water, and turns terrain into water. Power increases if used on water terrain.")},
 	//船底のヴィーナス
-	{85, 40, 100,4,8,MON_MURASA,class_power_murasa,do_cmd_class_power_aux_murasa,4,
+	{85, 40, 100,4,8,MON_MURASA,class_power_murasa,do_cmd_class_power_aux_murasa,5,
 	_("舟幽霊の帽子", "Ship Ghost Cap"),
 	_("それは視界内全ての床を水没させ、敵に水属性ダメージを与える。",
     "Submerges all open floor areas in sight, and deals water damage to enemies.")},
@@ -43044,7 +43250,7 @@ const support_item_type support_item_list[] =
 		_("黒猫の縫いぐるみ", "Black Cat Plushie"),
 		_("それは一時的に隠密能力を高める。レベル40以降は壁抜け能力も追加する。",
         "Temporarily raises stealth. At level 40, also lets you walk through walls.")},
-	{ 100,60, 120,1,25,MON_SHION_2,class_power_shion,do_cmd_class_power_aux_shion,7,
+	{ 100,60, 120,1,25,MON_SHION_2,class_power_shion,do_cmd_class_power_aux_shion,8,
 		_("貧乏神の鉢", "Poverty God's Bowl"),
 		_("それは視界内のモンスターのHPを半減させる。抵抗されると無効。ユニークモンスターには効果がない。",
         "Halves HP of all monsters in sight. Does nothing if resisted. Does not affect unique monsters.")},

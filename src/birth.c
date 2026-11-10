@@ -276,7 +276,7 @@ static cptr class_jouhou[MAX_CLASS] =
 
 "あなたは宝物を求めて怪物の棲家や遺跡を探検する、いわゆるトレジャーハンターです。隠密や解錠や投擲など様々な技能に優れ、探索に向いた便利な特技を持ちます。職業柄しばしば怪物や遺跡の番人と戦闘になるため白兵戦もそこそここなせますが、純戦士ほどの腕っ節の強さはありません。魔法を一領域習得可能ですがその学習は遅く、あまり強力な魔法は使えません。短剣の扱いが得意で短剣を装備していると攻撃回数が上昇します。短剣のほかにはクロスボウの扱いも得意です。それ以外の大きな武器の扱いは苦手です。",
 
-"あなたは森の奥深くで獣のように狩りをして暮らしています。過酷な環境で育ったあなたは白兵戦と射撃の両方に秀でています。また先達から伝えられた自然の力を借りる技術を修めており自然か変容の魔法を行使可能です。成長すると麻痺や毒の耐性を得て、さらにモンスターの詳細な情報を調査する特技を使えるようになります。隠密行動は得意ですが小手先の繊細な技術についてはやや不得手です。",
+"あなたは森や山の奥深くで狩りをして暮らしています。過酷な環境で育ったあなたは白兵戦と射撃の両方に秀でています。また先達から伝えられた自然の力を借りる技術を修めており自然か変容の魔法を行使可能です。成長すると麻痺や毒の耐性を得て、さらにモンスターの詳細な情報を調査する特技を使えるようになります。様々な技能に秀でますが魔道具の扱いはやや不得手です。",
 
 "あなたは聖域を守るために戦う高潔な戦士です。高い白兵能力を持ち、特に剣と槍の扱いを得意とします。魔法は使えませんが外敵から身を守るためのいくつかの技を習得できます。祝福された武器を装備すると攻撃力が増加しますが、呪われた武器を装備すると攻撃力が大幅に低下します。騎乗技能の適性もありますが混沌の勢力の魔獣を操ることは大の苦手です。レベルが上昇すると恐怖と破邪攻撃に対する耐性を得ます。",
 
@@ -352,7 +352,7 @@ static cptr class_jouhou[MAX_CLASS] =
 
 "You are a so-called treasure hunter looking for treasures in ruins and monster lairs. You excel in various skills like stealth, unlocking, disarming and throwing, and have useful abilities suited for exploration. You have some skill in combat although not as much as a pure warrior. You can study one realm of magic, but you will learn spells slowly and won't be able to use particularly strong magic. You are proficient with short blades and will gain extra attacks when wielding them. Aside from short blades, you're good with crossbows. You are bad at handling heavy weapons.",
 
-"You live deep in the forest and hunt like a beast. Having grown up in a harsh environment, you excel at both close combat and shooting. Your ancestors have passed secrets of borrowing nature's power onto you, and you can study Nature or Transformation magic. As you gain experience, you will become resistant to paralysis and poison, and will gain the ability to learn detailed information about monsters. You have great stealth, but aren't that good at more delicate skills.",
+"You are a hunter living deep in the forest or mountains. Having grown up in a harsh environment, you excel at both close combat and shooting. Your ancestors have passed secrets of borrowing nature's power onto you, and you can study Nature or Transformation magic. As you gain experience, you will become resistant to paralysis and poison, and will gain the ability to learn detailed information about monsters. You are proficient in various skills, but aren't that good at magic device use.",
 
 "You are a noble warrior fighting to protect your sanctuary. You are good at melee and are particularly skilled with swords and spears. You can't use magic, but you have various abilities to protect yourself from enemies. Wielding a blessed weapon increases your attack power, while wielding a cursed one significantly reduces it. You're also good at riding, but are very bad at handling chaotically aligned beasts. You will gain resistance to fear and holy attacks as you level up.",
 
@@ -2933,9 +2933,10 @@ outfit_type birth_outfit_class[] = {
 	{CLASS_HIGH_MAGE,2,0,TV_STICK,SV_WEAPON_QUARTERSTAFF,1},
 	{CLASS_HIGH_MAGE,2,0,TV_CLOTHES,SV_CLOTH_ROBE,1},
 	{CLASS_RANGER,2,0,TV_ARMOR,SV_ARMOR_LEATHER,1},
-	{CLASS_RANGER,2,0,TV_KNIFE,SV_WEAPON_YAMAGATANA,1},
-	{CLASS_RANGER,2,0,TV_BOW,SV_FIRE_SHORT_BOW,1},
-	{CLASS_RANGER,2,0,TV_ARROW,SV_AMMO_LIGHT,20},
+	{CLASS_RANGER,2,0,TV_SPEAR,SV_WEAPON_SPEAR,1},
+	{CLASS_RANGER,2,0,TV_GUN,SV_FIRE_GUN_HUNTING,1},
+	//{CLASS_RANGER,2,0,TV_BOW,SV_FIRE_SHORT_BOW,1},
+	//{CLASS_RANGER,2,0,TV_ARROW,SV_AMMO_LIGHT,20},
 	{CLASS_MAID,0,0,TV_CLOTHES,SV_CLOTH_MAID,1},
 	{CLASS_MAID,1,0,TV_CLOTHES,SV_CLOTH_SUIT,1},
 	{CLASS_MAID,2,0,TV_KNIFE,SV_WEAPON_DAGGER,1},

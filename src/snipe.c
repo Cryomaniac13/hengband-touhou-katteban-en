@@ -138,6 +138,10 @@ void reset_concentration(bool msg)
 			msg_print(_("W’†‚ª“rØ‚ê‚½B", "You lose your concentration."));
 		else if (p_ptr->pclass == CLASS_ENOKO)
 			msg_print(_("W’†‚ª“rØ‚ê‚½B", "You lose your concentration."));
+		else if (p_ptr->pclass == CLASS_RANGER)
+			msg_print(_("W’†‚ª“rØ‚ê‚½B", "You lose your concentration."));
+		else if (p_ptr->pclass == CLASS_ARCHER)
+			msg_print(_("W’†‚ª“rØ‚ê‚½B", "You lose your concentration."));
 		//v1.1.14 ˆË•P‹_‰€—l‚ÌŒ•ƒŠƒZƒbƒgˆ—
 		else if(p_ptr->pclass == CLASS_YORIHIME)
 		{

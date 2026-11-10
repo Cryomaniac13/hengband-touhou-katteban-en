@@ -1648,7 +1648,7 @@ sprintf(dummy, "%sを装備するとニンジャになります。よろしいですか？", o_name);
 #ifdef JP
 		act = "%s(%c)を構えた。";
 #else
-		act = "You are shooting with %s (%c).";
+		act = "You are holding %s (%c).";
 #endif
 		break;
 

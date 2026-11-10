@@ -1119,7 +1119,8 @@ bool dispel_check(int m_idx)
 	int i;
 
 	/* Invulnabilty (including the song) */
-	if (IS_INVULN() && !(p_ptr->special_defense & MUSOU_TENSEI) && !SUPER_SHION && (YUMA_ULTIMATE_MODE)) return (TRUE);
+	//v2.1.7 条件式を間違えてたので修正
+	if (IS_INVULN() && !(p_ptr->special_defense & MUSOU_TENSEI) && !SUPER_SHION && !(YUMA_ULTIMATE_MODE)) return (TRUE);
 
 	//v1.1.44 イビルアンジュレーション
 	if (p_ptr->special_defense & EVIL_UNDULATION_MASK) return (TRUE);
@@ -7116,12 +7117,18 @@ if (blind) msg_format("%^sが強烈なエネルギーを放射した！", m_name);
 			if (m_ptr->r_idx == MON_YUMA)
 			{
 				(void)project(m_idx, rad, m_ptr->fy, m_ptr->fx, dam, GF_WATER, (PROJECT_GRID | PROJECT_ITEM | PROJECT_KILL | PROJECT_PLAYER | PROJECT_JUMP | PROJECT_HIDE), FALSE);
-				(void)project(m_idx, rad, m_ptr->fy, m_ptr->fx, dam, GF_DIG_OIL, (PROJECT_GRID | PROJECT_ITEM | PROJECT_KILL | PROJECT_JUMP), FALSE);
+				if (m_ptr->r_idx)//目には目などで最初の攻撃時にモンスターが倒れている可能性があるので条件式追加
+				{
+					(void)project(m_idx, rad, m_ptr->fy, m_ptr->fx, dam, GF_DIG_OIL, (PROJECT_GRID | PROJECT_ITEM | PROJECT_KILL | PROJECT_JUMP), FALSE);
+				}
 			}
 			else
 			{
 				(void)project(m_idx, rad, m_ptr->fy, m_ptr->fx, dam, GF_WATER, (PROJECT_GRID | PROJECT_ITEM | PROJECT_KILL | PROJECT_PLAYER | PROJECT_JUMP), FALSE);
-				(void)project(m_idx, rad, m_ptr->fy, m_ptr->fx, rad, GF_WATER_FLOW, (PROJECT_GRID | PROJECT_ITEM | PROJECT_JUMP | PROJECT_HIDE), FALSE);
+				if (m_ptr->r_idx)//目には目などで最初の攻撃時にモンスターが倒れている可能性があるので条件式追加
+				{
+					(void)project(m_idx, rad, m_ptr->fy, m_ptr->fx, rad, GF_WATER_FLOW, (PROJECT_GRID | PROJECT_ITEM | PROJECT_JUMP | PROJECT_HIDE), FALSE);
+				}
 			}
 			update_smart_learn(m_idx, DRS_WATER);
 			break;
@@ -7182,10 +7189,10 @@ if (blind) msg_format("%^sが強烈なエネルギーを放射した！", m_name);
 	{
 		if (thrown_spell != 124 && thrown_spell != 167) //特別な行動1,2を除く
 		{
-			if (p_ptr->mane_num == MAX_MANE)
+			if (p_ptr->mane_num >= MAX_MANE)
 			{
 				int i;
-				p_ptr->mane_num--;
+				p_ptr->mane_num = MAX_MANE - 1;
 				for (i = 0; i < p_ptr->mane_num; i++)
 				{
 					p_ptr->mane_spell[i] = p_ptr->mane_spell[i + 1];

@@ -1,0 +1,36 @@
+
+# Name
+Q:$76:N:What About Sake Brewing?
+Q:76:N:煉酒の話はどうなった？
+
+# Definition
+Q:$76:Q:9:0:0:0:40:0:0:0
+Q:76:Q:9:0:0:0:40:0:0:0
+
+?:[LEQ $QUEST76 2]
+Q:$76:T:Mamizou - 'You know about those weird 'Incident Stones'?
+Q:$76:T:Long story short, I need one of those to obtain my liquor.
+Q:$76:T:If you happen to find one, could you bring it to me? I'll reward you.'
+Q:76:T:マミゾウ「お前さんは『異変石』という奇妙な石を知っておるか？
+Q:76:T:話すと長くなるが、酒を仕入れるのにあれが必要なんじゃ。
+Q:76:T:もし見つけたら儂のところまで持ってきてくれ。礼はするぞい。」
+?:1
+
+?:[EQU $QUEST76 3]
+Q:$76:T:Mamizou - 'Hm? What's this weird stone... Ooh! I remember now!
+Q:$76:T:Thanks for the help. I'll be going to the sanctuary monkeys with this.
+Q:$76:T:Here's your reward. My, I feel like fog has finally lifted from my mind.'
+Q:76:T:マミゾウ「ん？なんじゃその妙な石は……おお！思い出した！
+Q:76:T:助かったぞ。これで聖域の猿たちのところまで行けるわい。
+Q:76:T:これは礼じゃ。いや久々に頭の中の霧が晴れた気がするのう。」
+?:1
+
+?:[EQU $QUEST76 5]
+Q:$76:T:Mamizou - 'The foul air in this forest is getting to me.
+Q:$76:T:...uh? By the way, what am I doing here to begin with?
+Q:$76:T:That won't do. I'm not old enough yet to start going senile.'
+Q:76:T:マミゾウ「この森は空気が悪くて参るのう。
+Q:76:T:……うん？そもそも儂はこんな所で何をしておったんじゃ？
+Q:76:T:いかんのう。そこまで呆ける齢じゃないはずなんじゃが。」
+
+?:1

@@ -340,15 +340,15 @@ Here's a list of some basic ones. Many of them can be obtained through
 potions or spells.
 
 - Heroism
-  Raises your spirits. Increases HP and AC by 10, and slightly increases
+  Raises your spirits. Increases HP by 10, and slightly increases
   melee accuracy. Cures 'terrified' condition, and makes you resistant to
   fear. Can be obtained by using potions or spells, or by drinking sake.
   However, your can get sick from drinking too much alcohol.
 
 - Blessing
   You become blessed by some deity, though you're not certain which one.
-  Increases AC by 10 and slightly increases melee accuracy.
-  It also slightly increases protection from magic, protection you from
+  Increases AC by 5 and slightly increases melee accuracy.
+  It also slightly increases protection from magic, protecting you from
   curses and other similar attacks.
   Can be obtained by using blessing spells or Scroll of Holy Chant.
   The scrolls are being sold at stores; buy some if you have spare money.

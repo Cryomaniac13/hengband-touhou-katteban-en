@@ -83,6 +83,21 @@ F:c:BUILDING_2:3
 ?:1
 
 
+################Quest76 異変石納品クエスト#####################
+#アイテム探索クエスト　FAILやCOMPLETE状態にならない。またこのクエストはFAILEDBUTDONEにもならない。
+F:z:GRASS:3
+?:[EQU $QUEST76 0]]
+F:e:BUILDING_4:3:0:0:0:0:NONE:76
+?:[EQU $QUEST76 1]
+F:e:BUILDING_4:3:0:0:0:0:NONE:76
+?:[EQU $QUEST76 3]
+F:e:BUILDING_4:
+F:z:FLOOR:3:0:925
+?:[EQU $QUEST76 4]
+F:e:BUILDING_4
+
+?:1
+
 
 B:$0:N:Kirisame Magic Shop:Marisa Kirisame:Human
 B:$0:A:0:Exchange items for points:0:0:a:12:0
@@ -129,6 +144,12 @@ B:$3:A:0:Go underground:0:0:a:89:0
 B:3:N:地霊虹洞:無人:　
 B:3:A:0:地底へ行く:0:0:a:89:0
 
+B:$4:N:Beneath eaves: : 
+B:$4:A:0:Quest:0:0:q:6:0
+B:4:N:店の軒下: :　
+B:4:A:0:クエスト:0:0:q:6:0
+
+
 # Town Layout
 D:######################################################################################################################################################################################################
 D:#TT-TTT----TTTT-T-T-T-TT--=TT=TTT-TTT-TTT--TTTTTTTTTT-TTT--TTTT-TTTTT=T-TT-TTTT-T-TT--TT-TTT-TTTTTTTTTTTTTT-T-TTTT=TTTT=---T-T-TTTTTTTT-==-TTTT--TTTTTTT--T-TTTTTTT=-=-TTT-TTTT----=TT-TTT-TTTT-TTT-T#
@@ -169,8 +190,8 @@ D:#T---TTT--TTT-TT-TTT--TTT--TT=-TTTT-T-TTTT-T-T-=-TTT--TTT----TT=-TTTT=--######
 D:#-T-T---TT-=-TT-TT-TTT--TTT-T-TT-TTTTTTT=-TTT=--TT--TTT--T-TTTTT-TTTTT--b#####################--=TTTTT==TT---TT-TTTT--T=T-TT=TTT--T-T-TT==TTTTTTT-=TTTT-TTT-TTTTTTTT-TT-TTTTT--TT-T-TTTT-T-T--TTTTTTT#
 D:#T--TTTTT--TTTTTTT-T-TTTTTTTTTT--TT-TT-TT-TTTTTT-TTTTTTTTTTTTTTT-TTTTT--######################--=======TTT-T-T-TTT--TTTTTT-T==TTTTTT-T-TT==TTT-=-TTTT-TTTT-TTTT---TTTTT-----TTT-T-TT-TTTTTT-TTT-T-TTT#
 D:#T-TTT-TTT-TT--TTT-TTTT-TT-TTTTTTT-T=T-TTT-TTT-=TT-T=TTT---T-TTT-TTTT---######################--TT-TTTTTTTTT=============TTTTTT-TT-T-TT==TTTTTTTTTTTT-T-TTT--TTTT-TTTTTT-TTTTT=TTTT-TTTTT-T-TT-T-TTTT#
-D:#TTTTT-TTTTT--TTTTTTTTT-T-TT---TTT-T-T-TTTTTTT--T---TTT--T-TTT-T-TTTTT--#####TT;-;--------------TT===TT=TTT-TTTTTTTTTTTTTTTT=TTTTTTTTT-TTT===TTTTT--TTT-TTTTT-TTTTT-TT--TTT--=-TTTT--TT--TTTTTT-TTTTT#
-D:#TTTTTT--TT-T--TT-T--T-TTTTTT---TTTT=-T=-=T-T--TTTTT--TTT--T-T-TTTT-T---##a##T;------------------TT=TTTTT======TT-TTTTTTTTTT=====TTTTT--=TTTTT==================TTTTT-TTTTTTT-TTT-T-TTTTTT=TTTTTTTTTT#
+D:#TTTTT-TTTTT--TTTTTTTTT-T-TT---TTT-T-T-TTTTTTT--T---TTT--T-TTT-T-TTTTT--#####TT;-;-----e--------TT===TT=TTT-TTTTTTTTTTTTTTTT=TTTTTTTTT-TTT===TTTTT--TTT-TTTTT-TTTTT-TT--TTT--=-TTTT--TT--TTTTTT-TTTTT#
+D:#TTTTTT--TT-T--TT-T--T-TTTTTT---TTTT=-T=-=T-T--TTTTT--TTT--T-T-TTTT-T---##a##T;--------z---------TT=TTTTT======TT-TTTTTTTTTT=====TTTTT--=TTTTT==================TTTTT-TTTTTTT-TTT-T-TTTTTT=TTTTTTTTTT#
 D:#TTT---TTT-TTTTTT-TTT--TTTT-TTTTTTTTT-TTTTTTT-TTTTT-TT-TTTTT-TTTTTT-TT--;tvw;---;---------------=T==TTTT-TTTTTTT-TTTTTTTTT-T=-T-TTTTTTTTT-T-TTTTT=====================TTTTTTT-TTTT-TTT-TTTTTT-TTT-TTT#
 D:#-=-TTT-TT-TTTTTTT-TT-TTTTTTTT-T-TT==-TT-TTTTTTT--TTT--T=--T-TTTT-TT-T---------TTT-TTT-TTTTT=TTTT=TTTTTTTTTTT-TTTT-=TTTT-TTTTTTTTT-T=TTT=TT================T-T-T-TTT-T--TTT--TTTTTTT-===TT--TTTTTTTTT#
 D:#-TTT=TTTT---TTTTTTTTTT-TTTT-T-T-T-TTTTTTTT--TT-T-TTTTTT=TTTTTTTTT--TT---------TTTT---TT-TT-TT===TTT-T-TT-T-TT--=-TTTT=TT-TTTTTTT--TT-T=TT---TT=============TTT-TTTTTTT-----T-TTTT-T=======TTTTTTTTTT#

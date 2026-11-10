@@ -608,11 +608,24 @@
 // Let's not use this in English translation
 #ifdef JP
 #define WORLD_SCORE
+
+//v2.1.7 winHTTP 旧スコア送信関数を使う場合これをコメントアウトする
+#if defined(WINDOWS)
+#define USE_WINHTTP
+#endif
+
+
 #endif
 #endif
 
 ///patch　本家の修正をこっちにも適用するとき
 #define PATCH_ORIGIN
+
+//v2.1.7 buf_sprintf()に安全性の高い関数を使うために必要？なぜオフになっていたんだろう
+#if defined(WINDOWS) && defined(_MSC_VER)
+#define HAVE_VSNPRINTF
+#endif
+
 #ifdef PATCH_ORIGIN
 #include <wctype.h>
 #endif

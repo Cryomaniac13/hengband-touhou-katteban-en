@@ -22927,7 +22927,7 @@ F:UNDEAD | GEN_NEUTRAL | COLD_BLOOD
 F:CAN_FLY | WILD_OCEAN
 F:IM_FIRE | IM_COLD | IM_ACID | RES_DARK | RES_NETH | RES_WATE | HURT_HOLY | RES_SHAR
 S:1_IN_3 |
-S:DANMAKU | SHOOT | BR_AQUA | BO_WATE | BA_WATE | BLINK | TPORT | MAELSTROM | TELE_APPROACH | TELE_HI_APPROACH
+S:DANMAKU | SHOOT | BR_AQUA | BO_WATE | BA_WATE | BLINK | TPORT | MAELSTROM | TELE_APPROACH | TELE_HI_APPROACH | TELE_TO
 D: (詳細説明未実装)
 
 N:1136:毘沙門天の弟子『寅丸　星』
@@ -23035,7 +23035,7 @@ B:STING:LOSE_CON:3d6
 B:STING:UN_BONUS:3d6
 B:TOUCH:UN_POWER:
 F:UNIQUE | FEMALE | FORCE_SLEEP | FORCE_MAXHP | ONLY_ITEM | DROP_GOOD | DROP_3D2 | DROP_2D2
-F:SMART | OPEN_DOOR | NO_STUN | NO_CONF | NO_SLEEP | REGENERATE | PASS_WALL
+F:SMART | OPEN_DOOR | NO_STUN | NO_CONF | NO_SLEEP | REGENERATE | PASS_WALL | WEIRD_MIND
 F:DEMIHUMAN | GEN_NEUTRAL
 F:CAN_FLY 
 F:IM_FIRE | IM_COLD | IM_POIS | RES_DARK | RES_NETH |
@@ -27861,6 +27861,8 @@ S:SCARE | CAUSE_4 | BO_WATE |
 S:BR_POIS | BR_AQUA
 D:深い水の中に何かがうねるような姿が見える。
 D:その正体は神格化した蛇の群体で、山の河童たちに「蛸」と呼ばれて崇められている。
+D:$Something writhes in the deep water. It is a colony of serpents turned deities, 
+D:$worshipped by the mountain yamawaro as 'Tako'.
 
 
 N:1416:妖獣（鹿）
@@ -27876,6 +27878,8 @@ F:GEN_NEUTRAL | WILD_WOOD | | WILD_MOUNTAIN | WILD_ONLY | RIDING
 F:IM_COLD
 F:NO_STUN | NO_SLEEP
 D:山で遭遇することがある妖怪化した鹿だ。不用意に縄張りを侵す者は強靭な角の餌食になるだろう。
+D:$Mountain dwelling deer that has turned into a youkai. Approach it carelessly, 
+D:$and you might fall prey to its powerful antlers.
 
 #特殊フラグで常に逃走状態になる
 N:1417:肉人
@@ -27891,7 +27895,37 @@ S:TPORT | HAND_DOOM
 D:肉の塊に短い手足が生えたような姿の妖怪だ。
 D:おとなしくて無害だが危害を与えられたら報復することもあるという。
 
+N:1418:窮鬼
+E:Kyuuki
+G:G:y
+I:110:7d20:30:30:0
+W:3:4:0:30:0:0
+B:TOUCH:EAT_GOLD
+F:RAND_25 | RAND_50 | GEN_WARLIKE |ATTR_CLEAR
+F:INVISIBLE | COLD_BLOOD | PASS_WALL | CAN_FLY | HURT_HOLY | WEIRD_MIND 
+F:UNDEAD | IM_COLD | IM_POIS | RES_NETH | NO_CONF | NO_SLEEP 
+D:何もいないのに祭り囃子のような太鼓の音が聞こえてくる。
+D:その正体は貧困に苦しんで死んだ者の悪霊だ。
+D:取り憑かれると同じように貧困に苦しむようになるという。
+D:$You hear sounds of taiko drums, and yet there's no one here. That's 
+D:$actually spirits of people who died suffering in poverty; if you get 
+D:$possessed, you'll suffer just like them.
 
+
+N:1419:イタチ
+E:Weasel
+G:q:U
+I:112:2d10:30:10:20
+W:2:4:0:8:0:0
+B:CLAW:HURT:1d3
+B:BITE:HURT:1d4
+F:RAND_25 | WILD_WOOD | WILD_MOUNTAIN | CAN_SWIM
+F:ANIMAL | GEN_NEUTRAL
+S:1_IN_12
+S:BA_POIS
+D:鋭い牙と爪をもつ動物だ。山のイタチは雷を呼ぶという言い伝えがある。
+D:$An animal with tough fangs and claws. It is said that mountain weasels 
+D:$can call down thunder.
 
 ###注意：モンスターを追加したときdefines.hのMON_IDX_MAXを増やさないと音楽再生でバグる###
 
